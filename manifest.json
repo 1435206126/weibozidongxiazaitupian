@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "微博电脑版高清下载器",
+  "version": "3.1",
+  "description": "电脑端专用：只下正文图，以正文命名",
+  "permissions": [
+    "scripting",
+    "downloads",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "*://weibo.com/*",
+    "*://www.weibo.com/*",
+    "*://s.weibo.com/*",
+    "*://*.sinaimg.cn/*"
+  ],
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ruleset_1",
+        "enabled": true,
+        "path": "rules.json"
+      }
+    ]
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://weibo.com/*",
+        "*://www.weibo.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
